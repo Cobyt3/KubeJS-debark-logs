@@ -1,0 +1,30 @@
+const logs = [
+  "minecraft:acacia_log",
+  "minecraft:birch_log",
+  "minecraft:cherry_log",
+  "minecraft:dark_oak_log",
+  "minecraft:jungle_log",
+  "minecraft:mangrove_log",
+  "minecraft:oak_log",
+  "minecraft:spruce_log",
+  "minecraft:crimson_stem",
+  "minecraft:warped_stem",
+  "minecraft:acacia_wood",
+  "minecraft:birch_wood",
+  "minecraft:cherry_wood",
+  "minecraft:dark_oak_wood",
+  "minecraft:jungle_wood",
+  "minecraft:mangrove_wood",
+  "minecraft:oak_wood",
+  "minecraft:spruce_wood",
+  "minecraft:crimson_hyphae",
+  "minecraft:warped_hyphae"
+];
+BlockEvents.rightClicked(logs, event => {
+     if (event.item.hasTag("minecraft:axes") && !event.player.offHandItem.is("minecraft:shield")) {
+       event.block.popItem("farmersdelight:tree_bark");
+       event.close();
+     } else  {
+       event.close();
+     } 
+   });
