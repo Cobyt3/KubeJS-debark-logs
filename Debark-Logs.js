@@ -21,10 +21,13 @@ const logs = [
   "minecraft:warped_hyphae"
 ];
 BlockEvents.rightClicked(logs, event => {
-     if (event.item.hasTag("minecraft:axes") && !event.player.offHandItem.is("minecraft:shield")) {
-       event.block.popItem("farmersdelight:tree_bark");
-       event.close();
-     } else  {
-       event.close();
-     } 
-   });
+     if (event.item.hasTag("minecraft:axes") && event.player.offHandItem.is("minecraft:shield") && event.player.isShiftKeyDown()) {
+      event.block.popItem("farmersdelight:tree_bark");
+      event.close();
+      } else if (event.item.hasTag("minecraft:axes") && !event.player.offHandItem.is("minecraft:shield")) {
+        event.block.popItem("farmersdelight:tree_bark");
+        event.close();
+        } else {
+          event.close();
+          }
+});
